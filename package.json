@@ -1,0 +1,17 @@
+{
+  "name": "emplacamento-vd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Emplacamento VD - envio de documentos de emplacamento por e-mail",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "nodemailer": "^6.9.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "vercel": "vercel dev"
+  }
+}
