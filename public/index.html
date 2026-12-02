@@ -8,21 +8,50 @@
   <title>Emplacamento VD</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d91'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EVD%3C/text%3E%3C/svg%3E">
   <style>
-    :root { --azul:#0b3d91; --fundo:#f3f5f9; --texto:#1b2430; }
+    :root { --azul:#0b3d91; --azul-claro:#e8efff; --fundo:#f3f5f9; --texto:#1b2430; --borda:#c5cddb; --erro:#b00020; --ok:#0a7a3d; }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--texto); }
-    header { background:var(--azul); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:12px; }
-    .logo { width:40px; height:40px; border-radius:10px; background:#fff; color:var(--azul); display:grid; place-items:center; font-weight:800; font-size:18px; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--texto); -webkit-text-size-adjust:100%; }
+    header { background:var(--azul); color:#fff; padding:12px 16px; padding-top:max(12px, env(safe-area-inset-top)); display:flex; align-items:center; gap:12px; }
+    .logo { width:40px; height:40px; border-radius:10px; background:#fff; color:var(--azul); display:grid; place-items:center; font-weight:800; font-size:18px; flex:none; }
     h1 { font-size:20px; margin:0; }
-    main { max-width:560px; margin:0 auto; padding:16px; }
+    main { max-width:600px; margin:0 auto; padding:16px; padding-bottom:max(32px, env(safe-area-inset-bottom)); }
     [hidden] { display:none !important; }
-    .cartao { background:#fff; border-radius:14px; padding:20px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-    label { display:block; font-weight:600; margin:0 0 6px; }
-    input[type=password] { width:100%; font-size:16px; padding:12px; border:1px solid #c5cddb; border-radius:10px; }
-    input:focus-visible, button:focus-visible { outline:3px solid #7fa8ff; outline-offset:2px; }
-    button { width:100%; margin-top:14px; font-size:17px; font-weight:700; padding:14px; border:0; border-radius:10px; background:var(--azul); color:#fff; cursor:pointer; min-height:48px; }
-    button:disabled { opacity:.6; cursor:wait; }
-    .erro { color:#b00020; margin:10px 0 0; min-height:1.2em; }
+    .cartao { background:#fff; border-radius:14px; padding:18px; box-shadow:0 1px 3px rgba(0,0,0,.08); margin-bottom:16px; }
+    h2 { font-size:17px; margin:0 0 14px; }
+    .campo { margin-bottom:14px; }
+    label, .rotulo { display:block; font-weight:600; margin:0 0 6px; }
+    input[type=text], input[type=password] { width:100%; font-size:16px; padding:12px; border:1px solid var(--borda); border-radius:10px; background:#fff; color:inherit; }
+    input[aria-invalid=true] { border-color:var(--erro); }
+    input:focus-visible, button:focus-visible, .btn-arq:focus-within { outline:3px solid #7fa8ff; outline-offset:2px; }
+    .msg { color:var(--erro); font-size:14px; margin:6px 0 0; min-height:0; }
+    .msg:empty { display:none; }
+    .dica { color:#556; font-size:13px; margin:4px 0 0; }
+    button { font:inherit; }
+    .btn-principal { width:100%; margin-top:6px; font-size:17px; font-weight:700; padding:14px; border:0; border-radius:10px; background:var(--azul); color:#fff; cursor:pointer; min-height:52px; }
+    .btn-principal:disabled { opacity:.6; cursor:wait; }
+    .erro { color:var(--erro); margin:10px 0 0; }
+    .erro:empty { display:none; }
+
+    .doc { border:1px solid var(--borda); border-radius:12px; padding:14px; margin-bottom:12px; }
+    .doc.invalido { border-color:var(--erro); }
+    .doc-titulo { font-weight:700; margin:0 0 2px; }
+    .doc-ajuda { color:#556; font-size:13px; margin:0 0 10px; }
+    .acoes { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn-arq { position:relative; flex:1 1 140px; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:10px 12px; border:1.5px solid var(--azul); border-radius:10px; color:var(--azul); background:var(--azul-claro); font-weight:600; cursor:pointer; text-align:center; }
+    .btn-arq.desab { opacity:.45; cursor:not-allowed; }
+    .btn-arq input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:0; }
+    .btn-arq.desab input { cursor:not-allowed; pointer-events:none; }
+    .so-toque { display:none; }
+    @media (pointer: coarse) { .so-toque { display:inline-flex; } }
+    ul.arquivos { list-style:none; margin:10px 0 0; padding:0; }
+    ul.arquivos li { display:flex; align-items:center; gap:10px; padding:8px; border:1px solid #e1e6ef; border-radius:10px; margin-top:8px; }
+    .mini { width:44px; height:44px; border-radius:8px; background:#e8ebf2; object-fit:cover; flex:none; display:grid; place-items:center; font-size:11px; font-weight:700; color:#556; }
+    .info { flex:1; min-width:0; }
+    .nome { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; }
+    .tam { font-size:12px; color:#556; }
+    .remover { border:0; background:transparent; color:var(--erro); font-weight:700; padding:10px; min-height:44px; min-width:44px; cursor:pointer; border-radius:8px; }
+    .sucesso { color:var(--ok); font-weight:700; }
+    @media (min-width:700px) { main { padding-top:28px; } }
   </style>
 </head>
 <body>
@@ -36,17 +65,52 @@
         <label for="senha">Senha de acesso</label>
         <input id="senha" type="password" autocomplete="current-password" required>
         <p id="erro-login" class="erro" role="alert"></p>
-        <button type="submit" id="btn-login">Entrar</button>
+        <button type="submit" id="btn-login" class="btn-principal">Entrar</button>
       </form>
     </section>
 
     <section id="tela-form" hidden>
-      <div class="cartao">Formulário de emplacamento (etapa 3).</div>
+      <form id="form-emplac" novalidate autocomplete="off">
+        <div class="cartao">
+          <h2>Dados</h2>
+          <div class="campo">
+            <label for="vendedor">Nome do vendedor</label>
+            <input id="vendedor" type="text" maxlength="80" autocomplete="name" aria-describedby="e-vendedor">
+            <p id="e-vendedor" class="msg" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="cliente">Nome do cliente</label>
+            <input id="cliente" type="text" maxlength="80" aria-describedby="e-cliente">
+            <p id="e-cliente" class="msg" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="cpf">CPF</label>
+            <input id="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" aria-describedby="e-cpf">
+            <p id="e-cpf" class="msg" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="chassi">Chassi</label>
+            <input id="chassi" type="text" maxlength="17" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="17 caracteres" aria-describedby="e-chassi dica-chassi">
+            <p id="dica-chassi" class="dica"><span id="cont-chassi">0</span>/17 (não usa as letras I, O e Q)</p>
+            <p id="e-chassi" class="msg" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="cartao">
+          <h2>Documentos</h2>
+          <div id="docs"></div>
+        </div>
+
+        <p id="erro-envio" class="erro" role="alert"></p>
+        <button type="submit" id="btn-enviar" class="btn-principal">Enviar</button>
+      </form>
     </section>
   </main>
 
   <script>
     const $ = (id) => document.getElementById(id);
+
+    /* ---------- Login / sessão ---------- */
     function mostrar(logado) {
       $('tela-login').hidden = logado;
       $('tela-form').hidden = !logado;
@@ -78,6 +142,197 @@
         erro.textContent = 'Sem conexão. Verifique a internet e tente de novo.';
       } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
     });
+
+    /* ---------- Validações ---------- */
+    function cpfValido(valor) {
+      const d = valor.replace(/\D/g, '');
+      if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+      for (const n of [9, 10]) {
+        let soma = 0;
+        for (let i = 0; i < n; i++) soma += Number(d[i]) * (n + 1 - i);
+        const dv = ((soma * 10) % 11) % 10;
+        if (dv !== Number(d[n])) return false;
+      }
+      return true;
+    }
+    const CHASSI_RE = /^[A-HJ-NPR-Z0-9]{17}$/;
+    function formatarCpf(v) {
+      const d = v.replace(/\D/g, '').slice(0, 11);
+      return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1-$2');
+    }
+
+    $('cpf').addEventListener('input', (e) => { e.target.value = formatarCpf(e.target.value); });
+    $('chassi').addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      $('cont-chassi').textContent = e.target.value.length;
+    });
+
+    function setErro(idCampo, idMsg, texto) {
+      const c = $(idCampo);
+      $(idMsg).textContent = texto || '';
+      if (texto) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid');
+      return !texto;
+    }
+    const validadores = {
+      vendedor: () => setErro('vendedor', 'e-vendedor', $('vendedor').value.trim().length < 2 ? 'Informe o nome do vendedor.' : ''),
+      cliente: () => setErro('cliente', 'e-cliente', $('cliente').value.trim().length < 2 ? 'Informe o nome do cliente.' : ''),
+      cpf: () => setErro('cpf', 'e-cpf', !$('cpf').value ? 'Informe o CPF.' : (cpfValido($('cpf').value) ? '' : 'CPF inválido. Confira os números.')),
+      chassi: () => {
+        const v = $('chassi').value;
+        let t = '';
+        if (!v) t = 'Informe o chassi.';
+        else if (v.length !== 17) t = `O chassi tem 17 caracteres (você digitou ${v.length}).`;
+        else if (!CHASSI_RE.test(v)) t = 'Chassi inválido: não pode ter as letras I, O ou Q.';
+        return setErro('chassi', 'e-chassi', t);
+      }
+    };
+    for (const k of Object.keys(validadores)) {
+      $(k).addEventListener('blur', validadores[k]);
+      $(k).addEventListener('input', () => { if ($(k).getAttribute('aria-invalid')) validadores[k](); });
+    }
+
+    /* ---------- Documentos ---------- */
+    const DOCS = [
+      { id: 'cnh', nome: 'CNH', ajuda: 'Frente e verso, se tiver.' },
+      { id: 'procuracao', nome: 'Procuração de emplacamento', ajuda: 'Documento assinado.' },
+      { id: 'pagamento', nome: 'Comprovante de pagamento', ajuda: 'Foto ou PDF do comprovante.' },
+      { id: 'nf', nome: 'Nota fiscal', ajuda: 'Foto ou PDF da nota.' }
+    ];
+    const MAX_ARQ = 2;
+    const MAX_PDF = 8 * 1024 * 1024;
+    const MAX_IMG_ORIGINAL = 40 * 1024 * 1024; // antes da compressão (etapa 4)
+    const arquivos = Object.fromEntries(DOCS.map((d) => [d.id, []]));
+
+    function tipoDoArquivo(f) {
+      const nome = f.name.toLowerCase();
+      const t = (f.type || '').toLowerCase();
+      if (t === 'application/pdf' || nome.endsWith('.pdf')) return 'pdf';
+      if (t === 'image/heic' || t === 'image/heif' || /\.(heic|heif)$/.test(nome)) return 'heic';
+      if (t === 'image/jpeg' || /\.(jpe?g)$/.test(nome)) return 'jpg';
+      if (t === 'image/png' || nome.endsWith('.png')) return 'png';
+      return null;
+    }
+    function tamanhoLegivel(b) {
+      return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
+    }
+
+    function montarDocs() {
+      $('docs').innerHTML = DOCS.map((d) => `
+        <div class="doc" id="doc-${d.id}">
+          <p class="doc-titulo" id="t-${d.id}">${d.nome}</p>
+          <p class="doc-ajuda">${d.ajuda} Até ${MAX_ARQ} arquivos. JPG, PNG, HEIC ou PDF.</p>
+          <div class="acoes">
+            <label class="btn-arq so-toque" data-acao="foto-${d.id}">
+              📷 Tirar foto
+              <input type="file" accept="image/*" capture="environment" data-doc="${d.id}" aria-labelledby="t-${d.id}">
+            </label>
+            <label class="btn-arq" data-acao="arq-${d.id}">
+              📎 Escolher arquivo
+              <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,application/pdf,.pdf" multiple data-doc="${d.id}" aria-labelledby="t-${d.id}">
+            </label>
+          </div>
+          <ul class="arquivos" id="lista-${d.id}"></ul>
+          <p class="msg" id="e-${d.id}" role="alert"></p>
+        </div>`).join('');
+      document.querySelectorAll('#docs input[type=file]').forEach((inp) => {
+        inp.addEventListener('change', () => adicionar(inp.dataset.doc, inp));
+      });
+      DOCS.forEach((d) => renderLista(d.id));
+    }
+
+    function adicionar(id, inp) {
+      const novos = Array.from(inp.files || []);
+      inp.value = ''; // permite escolher o mesmo arquivo de novo
+      const erros = [];
+      for (const f of novos) {
+        if (arquivos[id].length >= MAX_ARQ) { erros.push(`Máximo de ${MAX_ARQ} arquivos neste documento.`); break; }
+        const tipo = tipoDoArquivo(f);
+        if (!tipo) { erros.push(`"${f.name}": formato não aceito. Use JPG, PNG, HEIC ou PDF.`); continue; }
+        if (f.size === 0) { erros.push(`"${f.name}" está vazio.`); continue; }
+        if (tipo === 'pdf' && f.size > MAX_PDF) { erros.push(`"${f.name}": PDF maior que 8 MB.`); continue; }
+        if (tipo !== 'pdf' && f.size > MAX_IMG_ORIGINAL) { erros.push(`"${f.name}": imagem grande demais.`); continue; }
+        arquivos[id].push({ file: f, tipo, url: tipo === 'jpg' || tipo === 'png' ? URL.createObjectURL(f) : null });
+      }
+      $('e-' + id).textContent = erros.join(' ');
+      $('doc-' + id).classList.toggle('invalido', erros.length > 0);
+      renderLista(id);
+    }
+
+    function renderLista(id) {
+      const ul = $('lista-' + id);
+      ul.innerHTML = '';
+      arquivos[id].forEach((a, i) => {
+        const li = document.createElement('li');
+        const mini = document.createElement(a.url ? 'img' : 'div');
+        mini.className = 'mini';
+        if (a.url) {
+          mini.alt = '';
+          mini.src = a.url;
+          // Se a imagem não puder ser exibida, mostra o tipo no lugar
+          mini.addEventListener('error', () => {
+            const ph = Object.assign(document.createElement('div'), { className: 'mini', textContent: a.tipo.toUpperCase() });
+            mini.replaceWith(ph);
+          });
+        } else {
+          mini.textContent = a.tipo.toUpperCase();
+        }
+        const info = document.createElement('div'); info.className = 'info';
+        const nome = document.createElement('div'); nome.className = 'nome'; nome.textContent = a.file.name;
+        const tam = document.createElement('div'); tam.className = 'tam'; tam.textContent = tamanhoLegivel(a.file.size);
+        info.append(nome, tam);
+        const rem = document.createElement('button');
+        rem.type = 'button'; rem.className = 'remover'; rem.textContent = 'Remover';
+        rem.setAttribute('aria-label', `Remover ${a.file.name}`);
+        rem.addEventListener('click', () => {
+          if (a.url) URL.revokeObjectURL(a.url);
+          arquivos[id].splice(i, 1);
+          $('e-' + id).textContent = '';
+          $('doc-' + id).classList.remove('invalido');
+          renderLista(id);
+        });
+        li.append(mini, info, rem);
+        ul.append(li);
+      });
+      const cheio = arquivos[id].length >= MAX_ARQ;
+      document.querySelectorAll(`#doc-${id} .btn-arq`).forEach((l) => {
+        l.classList.toggle('desab', cheio);
+        l.querySelector('input').disabled = cheio;
+      });
+    }
+
+    /* ---------- Envio (validação; upload/e-mail vêm nas próximas etapas) ---------- */
+    function validarTudo() {
+      let primeiro = null;
+      for (const k of ['vendedor', 'cliente', 'cpf', 'chassi']) {
+        if (!validadores[k]() && !primeiro) primeiro = $(k);
+      }
+      for (const d of DOCS) {
+        const faltando = arquivos[d.id].length === 0;
+        $('doc-' + d.id).classList.toggle('invalido', faltando);
+        if (faltando) {
+          $('e-' + d.id).textContent = `Anexe pelo menos 1 arquivo: ${d.nome}.`;
+          if (!primeiro) primeiro = $('doc-' + d.id);
+        }
+      }
+      if (primeiro) {
+        primeiro.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (primeiro.focus && primeiro.tagName === 'INPUT') primeiro.focus({ preventScroll: true });
+      }
+      return !primeiro;
+    }
+
+    $('form-emplac').addEventListener('submit', (e) => {
+      e.preventDefault();
+      $('erro-envio').textContent = '';
+      if (!validarTudo()) {
+        $('erro-envio').textContent = 'Corrija os itens destacados e tente de novo.';
+        return;
+      }
+      // Etapas 4 e 5: comprimir, subir e enviar o e-mail.
+      $('erro-envio').textContent = 'Dados válidos. O envio será ligado nas próximas etapas.';
+    });
+
+    montarDocs();
     checarSessao();
   </script>
 </body>
