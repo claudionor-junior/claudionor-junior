@@ -1,6 +1,7 @@
-// /api/me - implementado em etapa posterior.
+const { json, temSessao } = require('./_lib');
+
 module.exports = (req, res) => {
-  res.statusCode = 501;
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.end(JSON.stringify({ erro: 'Ainda não implementado' }));
+  if (req.method !== 'GET') return json(res, 405, { erro: 'Método não permitido' });
+  if (!temSessao(req)) return json(res, 401, { ok: false });
+  return json(res, 200, { ok: true });
 };
