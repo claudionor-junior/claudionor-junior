@@ -10,8 +10,10 @@ Vou continuar um projeto já iniciado. Leia o contexto e a especificação abaix
 - Repositório GitHub: claudionor-junior/claudionor-junior, branch `claude/zen-cori-qeucpm`. O CLAUDE.md na raiz já tem a especificação completa. Se o repositório estiver disponível, clone/leia a branch e continue dali; se não, recrie a partir da especificação abaixo.
 - Etapa 1 (esqueleto): pronta. public/index.html, api/*.js, vercel.json (cron), package.json, .env.example, .gitignore. `scripts/dev.js` é um servidor local que imita a Vercel (`npm run dev`), porque `vercel dev` exige login.
 - Etapa 2 (login e sessão): pronta. POST /api/login e GET /api/me, cookie HMAC HttpOnly/Secure/SameSite=Strict de 12 h, espera de 1 s no erro. Helpers em api/_lib.js.
-- Etapa 3 (formulário): pronta. 4 campos com validação (CPF com dígitos, chassi 17 sem I/O/Q), 4 slots de anexo (até 2 arquivos, JPG/PNG/HEIC/PDF, "Tirar foto" no celular), validação no cliente. O botão Enviar ainda só valida.
-- A fazer: **etapa 4** (compressão e upload por URLs assinadas), depois 5, 6, 7 e 8.
+- Etapa 3 (formulário): pronta. 4 campos com validação (CPF com dígitos, chassi 17 sem I/O/Q), 4 slots de anexo (até 2 arquivos, JPG/PNG/HEIC/PDF, "Tirar foto" no celular), validação no cliente.
+- Etapa 4 (compressão e upload): pronta no código e testada com um bucket simulado. As imagens são reduzidas ao anexar (canvas, 1800 px, JPEG 0,72; PNG vira JPEG; HEIC abre direto no Safari ou é convertido com heic2any por CDN). POST /api/signed-urls valida documento/tipo/tamanho/total (regras em api/_lib.js) e gera caminhos `<uuid>/<doc>-<n>.jpg|pdf` no servidor; o navegador sobe com uploadToSignedUrl (supabase-js 2.120.0 por CDN), com 2 tentativas por arquivo e botão "Tentar de novo". Visual revisado (ícones SVG, selo por documento, total dos anexos, barra de progresso). Falta o teste com o Supabase real (bucket "docs" e variáveis SUPABASE_* configuradas pelo dono).
+- Redesign visual (skill impeccable): identidade da concessionária Parvi BYD (grafite, branco, Montserrat em public/fonts, "Parvi" em texto, sem logo BYD), barra fixa com os 4 documentos, estado "Enviado". O sistema visual está em DESIGN.md e o contexto do produto em PRODUCT.md; seguir os dois nas próximas telas.
+- A fazer: **etapa 5** (POST /api/enviar: recebe uuid, campos e caminhos; o ponto de ligação está marcado no index.html com "Etapa 5"), depois 6, 7 e 8.
 - Observação: o README.md do repositório é o cartão do perfil do GitHub; não sobrescrever. O guia do app vai em LEIA-ME-APP.md.
 - Ainda não definido: MAIL_TO da gerente (usar e-mail de teste do dono). Segredos nunca no chat: o dono preenche as variáveis no .env local e na Vercel.
 
@@ -88,4 +90,4 @@ Fazer uma etapa por vez e rodar/testar antes de seguir:
 - Fora de escopo: histórico, painel, login individual, banco de cadastros, notificações, app nativo.
 - Se algo na especificação for ambíguo ou arriscado, perguntar antes de decidir.
 
-Continue pela etapa 4.
+Continue pela etapa 5 (antes, confirme com o dono se o bucket e as variáveis SUPABASE_* já estão configurados para testar a etapa 4 de verdade).

@@ -64,4 +64,25 @@ function exigirSessao(req, res) {
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
-module.exports = { json, iguais, criarToken, temSessao, cookieSessao, exigirSessao, espera };
+/* ---------- Regras dos anexos (usadas em signed-urls e enviar) ---------- */
+const BUCKET = 'docs';
+const DOCS = ['cnh', 'procuracao', 'pagamento', 'nf'];
+const MAX_POR_DOC = 2;
+const TIPOS = { 'image/jpeg': 'jpg', 'application/pdf': 'pdf' }; // imagens chegam já convertidas em JPEG
+const MAX_IMG = 5 * 1024 * 1024; // imagem já comprimida
+const MAX_PDF = 8 * 1024 * 1024;
+const MAX_TOTAL = 22 * 1024 * 1024; // limite do Gmail é 25 MB
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+// Cliente do Supabase com service role (só no servidor). Null se faltar configuração.
+function supabaseAdmin() {
+  const url = process.env.SUPABASE_URL, chave = process.env.SUPABASE_SERVICE_KEY;
+  if (!url || !chave) return null;
+  const { createClient } = require('@supabase/supabase-js');
+  return createClient(url, chave, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+module.exports = {
+  json, iguais, criarToken, temSessao, cookieSessao, exigirSessao, espera,
+  BUCKET, DOCS, MAX_POR_DOC, TIPOS, MAX_IMG, MAX_PDF, MAX_TOTAL, UUID_RE, supabaseAdmin
+};

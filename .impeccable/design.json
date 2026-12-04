@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Emplacamento VD",
+  "extensions": {
+    "colorMeta": {
+      "grafite": { "role": "primary", "displayName": "Grafite Parvi", "canonical": "#252728", "tonalRamp": ["#151617", "#252728", "#3a3c3e", "#55575a", "#76787c", "#9c9ea2", "#c6c7ca", "#ececed"] },
+      "grafite-2": { "role": "primary", "displayName": "Grafite Aceso", "canonical": "#3a3c3e", "tonalRamp": ["#1c1d1e", "#2c2e2f", "#3a3c3e", "#525456", "#707275", "#96989b", "#c1c2c4", "#eaeaeb"] },
+      "tinta": { "role": "neutral", "displayName": "Tinta", "canonical": "#151617", "tonalRamp": ["#151617", "#24262a", "#363840", "#4b4d55", "#64666e", "#86888f", "#b2b3b8", "#e6e6e8"] },
+      "tinta-2": { "role": "neutral", "displayName": "Tinta Média", "canonical": "#5b5d66", "tonalRamp": ["#1e1f23", "#2f3036", "#42444b", "#5b5d66", "#777982", "#9a9ca3", "#c3c4c9", "#ececee"] },
+      "tinta-3": { "role": "neutral", "displayName": "Tinta Clara", "canonical": "#6d6f75", "tonalRamp": ["#202124", "#323337", "#46484c", "#5b5d61", "#6d6f75", "#94969b", "#c0c1c4", "#ebebec"] },
+      "chao": { "role": "neutral", "displayName": "Chão", "canonical": "#f2f2f2", "tonalRamp": ["#222222", "#3b3b3b", "#585858", "#7a7a7a", "#9e9e9e", "#c4c4c4", "#e2e2e2", "#f2f2f2"] },
+      "folha": { "role": "neutral", "displayName": "Folha", "canonical": "#ffffff", "tonalRamp": ["#262626", "#404040", "#5e5e5e", "#808080", "#a3a3a3", "#c8c8c8", "#ebebeb", "#ffffff"] },
+      "filete": { "role": "neutral", "displayName": "Filete", "canonical": "#dcdde0", "tonalRamp": ["#222326", "#3a3b3f", "#57585d", "#77797e", "#9b9ca1", "#bfc0c4", "#dcdde0", "#f1f1f3"] },
+      "filete-forte": { "role": "neutral", "displayName": "Filete Forte", "canonical": "#8e9098", "tonalRamp": ["#202125", "#33353a", "#4a4c52", "#65676e", "#8e9098", "#a9abb1", "#cbccd0", "#eeeef0"] },
+      "ok": { "role": "secondary", "displayName": "Verde Pronto", "canonical": "#17803d", "tonalRamp": ["#0b2e17", "#0f4a24", "#136631", "#17803d", "#3f9c5f", "#78bd8f", "#b6dcc2", "#eaf6ee"] },
+      "ok-fundo": { "role": "secondary", "displayName": "Fundo Pronto", "canonical": "#eaf6ee", "tonalRamp": ["#0b2e17", "#0f4a24", "#136631", "#17803d", "#3f9c5f", "#78bd8f", "#b6dcc2", "#eaf6ee"] },
+      "erro": { "role": "secondary", "displayName": "Vermelho Erro", "canonical": "#c0262d", "tonalRamp": ["#3d0b0e", "#621216", "#8b1a20", "#c0262d", "#d4535a", "#e48b8f", "#f1c3c5", "#fdf0f0"] },
+      "erro-fundo": { "role": "secondary", "displayName": "Fundo Erro", "canonical": "#fdf0f0", "tonalRamp": ["#3d0b0e", "#621216", "#8b1a20", "#c0262d", "#d4535a", "#e48b8f", "#f1c3c5", "#fdf0f0"] }
+    },
+    "typographyMeta": {
+      "marca": { "displayName": "Marca", "purpose": "A palavra \"Parvi\" no cabeçalho, em itálico 800; usada só ali." },
+      "headline": { "displayName": "Headline", "purpose": "Título da tela; 28px a partir de 720px, 22px no login." },
+      "title": { "displayName": "Title", "purpose": "Título de folha (Dados da venda, Documentos)." },
+      "title-sm": { "displayName": "Title pequeno", "purpose": "Nome de cada documento na lista." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido e botões (botões em 700)." },
+      "input": { "displayName": "Input", "purpose": "Valor digitado; 16px evita zoom no celular." },
+      "label": { "displayName": "Label", "purpose": "Rótulos de campo, botões de arquivo, status da barra." },
+      "nota": { "displayName": "Nota", "purpose": "Notas de folha, dicas, estado do documento (600), total em MB." },
+      "micro": { "displayName": "Micro", "purpose": "Rótulos da checklist na barra (13px no desktop) e tamanho de arquivo." }
+    },
+    "shadows": [
+      { "name": "barra-despacho", "value": "0 -6px 18px rgba(21,22,23,.07)", "purpose": "Única sombra do sistema: separa a barra fixa do conteúdo que rola." },
+      { "name": "barra-completa", "value": "0 -6px 18px rgba(21,22,23,.07), inset 0 2px 0 #17803d", "purpose": "Barra com os 4 documentos prontos: linha verde interna no topo." },
+      { "name": "foco-campo", "value": "0 0 0 3px rgba(37,39,40,.18)", "purpose": "Anel de foco de campo de texto." },
+      { "name": "foco-campo-erro", "value": "0 0 0 3px rgba(192,38,45,.18)", "purpose": "Anel de foco de campo inválido." }
+    ],
+    "motion": [
+      { "name": "t", "value": "160ms cubic-bezier(.2,.7,.2,1)", "purpose": "Transição padrão de estado (borda, fundo, cor, raio do marcador)." },
+      { "name": "press", "value": "transform 90ms", "purpose": "Active do botão principal (desce 1px)." },
+      { "name": "check-desenho", "value": "stroke-dashoffset 380ms cubic-bezier(.2,.7,.2,1) 80ms", "purpose": "Check que se desenha quando um documento fica pronto." },
+      { "name": "progresso", "value": "width 300ms cubic-bezier(.2,.7,.2,1)", "purpose": "Linha de progresso do upload no topo da barra." },
+      { "name": "reduced-motion", "value": "transition:none; animation:none", "purpose": "prefers-reduced-motion desliga tudo." }
+    ],
+    "breakpoints": [
+      { "name": "estreito", "value": "max-width: 399px" },
+      { "name": "largo", "value": "min-width: 720px" },
+      { "name": "toque", "value": "pointer: coarse" },
+      { "name": "mouse", "value": "pointer: fine" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação grafite cheia (Entrar, Enviar).",
+      "html": "<button class=\"ds-btn\">Enviar</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:12px 22px; border:0; border-radius:6px; background:#252728; color:#fff; font-family:Montserrat, system-ui, sans-serif; font-size:16px; font-weight:700; cursor:pointer; transition:background 160ms cubic-bezier(.2,.7,.2,1), transform 90ms; } .ds-btn:hover { background:#3a3c3e; } .ds-btn:active { transform:translateY(1px); } .ds-btn:focus-visible { outline:2px solid #252728; outline-offset:2px; } .ds-btn:disabled { background:#6d6f75; cursor:progress; transform:none; }"
+    },
+    {
+      "name": "Botão enviado",
+      "kind": "button",
+      "refersTo": "button-enviado",
+      "description": "Estado final do Enviar após o envio confirmado.",
+      "html": "<button class=\"ds-btn-enviado\" disabled>Enviado</button>",
+      "css": ".ds-btn-enviado { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:12px 22px; border:0; border-radius:6px; background:#17803d; color:#fff; font-family:Montserrat, system-ui, sans-serif; font-size:16px; font-weight:700; cursor:default; }"
+    },
+    {
+      "name": "Botão de arquivo",
+      "kind": "button",
+      "refersTo": "button-arquivo",
+      "description": "Anexar documento: câmera ou arquivo, com ícone de traço.",
+      "html": "<label class=\"ds-btn-arq\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg>Fotografar<input type=\"file\"></label>",
+      "css": ".ds-btn-arq { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:10px 12px; border:1px solid #8e9098; border-radius:6px; color:#151617; background:#fff; font-family:Montserrat, system-ui, sans-serif; font-weight:600; font-size:14px; cursor:pointer; transition:border-color 160ms cubic-bezier(.2,.7,.2,1), background 160ms cubic-bezier(.2,.7,.2,1); } .ds-btn-arq:hover { border-color:#151617; background:#fafafa; } .ds-btn-arq:focus-within { outline:2px solid #252728; outline-offset:2px; } .ds-btn-arq input { position:absolute; inset:0; opacity:0; cursor:pointer; }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Campo de 52px com rótulo 600 e mensagem de erro abaixo.",
+      "html": "<div class=\"ds-campo\"><label for=\"ds-cpf\">CPF do cliente</label><input id=\"ds-cpf\" type=\"text\" placeholder=\"000.000.000-00\"><p class=\"ds-msg\"></p></div>",
+      "css": ".ds-campo { font-family:Montserrat, system-ui, sans-serif; } .ds-campo label { display:block; font-weight:600; font-size:14px; margin:0 0 6px; color:#151617; } .ds-campo input { width:100%; box-sizing:border-box; font:inherit; font-size:16px; font-weight:500; padding:13px 14px; min-height:52px; border:1px solid #8e9098; border-radius:6px; background:#fff; color:#151617; font-variant-numeric:tabular-nums; transition:border-color 160ms cubic-bezier(.2,.7,.2,1), box-shadow 160ms cubic-bezier(.2,.7,.2,1); } .ds-campo input::placeholder { color:#6d6f75; font-weight:400; } .ds-campo input:hover { border-color:#151617; } .ds-campo input:focus { outline:none; border-color:#252728; box-shadow:0 0 0 3px rgba(37,39,40,.18); } .ds-campo input[aria-invalid=true] { border-color:#c0262d; background:#fdf0f0; } .ds-msg { color:#c0262d; font-size:14px; font-weight:500; margin:6px 0 0; } .ds-msg:empty { display:none; }"
+    },
+    {
+      "name": "Cabeçalho Parvi",
+      "kind": "nav",
+      "refersTo": "cabecalho",
+      "description": "Faixa grafite com a marca em texto, divisor e nome do app.",
+      "html": "<header class=\"ds-cab\"><span class=\"ds-marca\">Parvi</span><span class=\"ds-div\" aria-hidden=\"true\"></span><span class=\"ds-app\">Emplacamento VD</span></header>",
+      "css": ".ds-cab { display:flex; align-items:center; gap:14px; min-height:32px; background:#252728; color:#fff; padding:14px 20px; font-family:Montserrat, system-ui, sans-serif; } .ds-marca { font-style:italic; font-weight:800; font-size:23px; letter-spacing:-.02em; line-height:1; } .ds-div { width:1px; height:22px; background:rgba(255,255,255,.35); } .ds-app { font-weight:600; font-size:14px; letter-spacing:.01em; color:rgba(255,255,255,.88); }"
+    },
+    {
+      "name": "Folha",
+      "kind": "card",
+      "refersTo": "folha",
+      "description": "Superfície branca com filete, sem sombra.",
+      "html": "<section class=\"ds-folha\"><div class=\"ds-folha-cab\"><h2>Dados da venda</h2><span>Todos obrigatórios</span></div><div class=\"ds-folha-corpo\">Conteúdo da folha</div></section>",
+      "css": ".ds-folha { background:#fff; border:1px solid #dcdde0; border-radius:6px; font-family:Montserrat, system-ui, sans-serif; color:#151617; } .ds-folha-cab { padding:16px 18px 0; display:flex; align-items:baseline; justify-content:space-between; gap:12px; } .ds-folha-cab h2 { font-size:17px; font-weight:700; margin:0; letter-spacing:-.01em; } .ds-folha-cab span { font-size:13px; color:#5b5d66; } .ds-folha-corpo { padding:16px 18px 20px; }"
+    },
+    {
+      "name": "Marcador de documento",
+      "kind": "custom",
+      "refersTo": "marcador-pronto",
+      "description": "Tracejado quando falta; círculo verde com check desenhado quando pronto.",
+      "html": "<div class=\"ds-doc\"><span class=\"ds-marc\"></span><span>CNH</span></div><div class=\"ds-doc ds-pronto\"><span class=\"ds-marc\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7.5\"/></svg></span><span>Procuração</span></div>",
+      "css": ".ds-doc { display:flex; align-items:center; gap:12px; font-family:Montserrat, system-ui, sans-serif; font-weight:700; font-size:15px; color:#151617; padding:8px 0; } .ds-marc { width:22px; height:22px; border-radius:5px; border:1.5px dashed #8e9098; display:grid; place-items:center; color:#fff; transition:background 160ms cubic-bezier(.2,.7,.2,1), border-color 160ms cubic-bezier(.2,.7,.2,1), border-radius 160ms cubic-bezier(.2,.7,.2,1); } .ds-marc svg { stroke-dasharray:24; stroke-dashoffset:24; transition:stroke-dashoffset 380ms cubic-bezier(.2,.7,.2,1) 80ms; } .ds-pronto .ds-marc { background:#17803d; border:1.5px solid #17803d; border-radius:50%; } .ds-pronto .ds-marc svg { stroke-dashoffset:0; }"
+    },
+    {
+      "name": "Barra de despacho",
+      "kind": "custom",
+      "refersTo": "barra-despacho",
+      "description": "Assinatura: 4 marcadores, contagem N de 4, total em MB e Enviar; linha verde quando completa.",
+      "html": "<div class=\"ds-barra ds-completa\"><ul class=\"ds-check\"><li class=\"ds-ok\"><span class=\"ds-pt\"></span>CNH</li><li class=\"ds-ok\"><span class=\"ds-pt\"></span>Procuração</li><li class=\"ds-ok\"><span class=\"ds-pt\"></span>Pagamento</li><li class=\"ds-ok\"><span class=\"ds-pt\"></span>Nota fiscal</li></ul><div class=\"ds-envio\"><span class=\"ds-total\"><b>4 de 4</b> prontos · 6,2 MB de 22 MB</span><button class=\"ds-enviar\">Enviar</button></div></div>",
+      "css": ".ds-barra { background:#fff; border-top:1px solid #dcdde0; box-shadow:0 -6px 18px rgba(21,22,23,.07); padding:10px 16px 12px; font-family:Montserrat, system-ui, sans-serif; display:flex; flex-direction:column; gap:10px; } .ds-barra.ds-completa { border-top-color:#17803d; box-shadow:0 -6px 18px rgba(21,22,23,.07), inset 0 2px 0 #17803d; } .ds-check { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; list-style:none; margin:0; padding:0; } .ds-check li { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:12px; font-weight:600; color:#5b5d66; line-height:1.15; text-align:center; } .ds-pt { width:18px; height:18px; border-radius:4px; border:1.5px dashed #8e9098; } .ds-check li.ds-ok { color:#151617; } .ds-check li.ds-ok .ds-pt { background:#17803d; border:1.5px solid #17803d; border-radius:50%; } .ds-envio { display:flex; align-items:center; justify-content:space-between; gap:12px; } .ds-total { font-size:13px; color:#5b5d66; font-variant-numeric:tabular-nums; white-space:nowrap; } .ds-total b { color:#151617; font-weight:700; } .ds-completa .ds-total b { color:#17803d; } .ds-enviar { min-height:52px; min-width:128px; padding:12px 22px; border:0; border-radius:6px; background:#252728; color:#fff; font:inherit; font-size:16px; font-weight:700; cursor:pointer; transition:background 160ms cubic-bezier(.2,.7,.2,1); } .ds-enviar:hover { background:#3a3c3e; } .ds-enviar:focus-visible { outline:2px solid #252728; outline-offset:2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Ficha que se Fecha",
+    "overview": "Emplacamento VD é uma ficha de despacho da concessionária Parvi BYD, não um formulário genérico. A tela inteira é organizada em torno de um único fio: os quatro documentos (CNH, Procuração, Pagamento, Nota) que passam de \"falta\" para \"pronto\" até a ficha estar fechada e poder ser enviada. A identidade é a da Parvi: cabeçalho grafite quase preto, folhas brancas sobre chão cinza claro, Montserrat em todo lugar e a palavra \"Parvi\" composta em texto, 800 itálico.\n\nA densidade é de ferramenta de trabalho: campos altos (52px) para o polegar, rótulos firmes em peso 600, números tabulares onde há contagem (CPF, chassi, \"N de 4\", MB). A cor quase não aparece; o sistema é monocromático em grafite e cinzas, e a cor só entra para dizer estado: verde quando algo está pronto ou foi enviado, vermelho quando há erro. O movimento é curto e funcional (160ms), com um único gesto expressivo: o traço do check que se desenha quando um documento fica pronto.\n\nA marca BYD não é reproduzida: não há arquivo oficial no projeto, e a assinatura visual é feita só com a palavra \"Parvi\" em texto.",
+    "keyCharacteristics": [
+      "Cabeçalho grafite compacto com \"Parvi\" em 800 itálico, divisor fino e o nome do app.",
+      "Folhas brancas com filete de 1px, sem sombra, sobre chão cinza.",
+      "Cor só para estado: verde = pronto/enviado, vermelho = erro.",
+      "Barra fixa de despacho no rodapé com os 4 marcadores, a contagem, o total em MB e o botão Enviar.",
+      "Montserrat única, hierarquia por peso, números tabulares."
+    ],
+    "rules": [
+      { "name": "The Sinal Só Rule", "body": "Verde aparece apenas quando um documento está pronto, a ficha está completa ou o envio foi feito. Vermelho aparece apenas para erro e para o hover da remoção de arquivo. Nenhum dos dois é usado como acento, ícone decorativo ou fundo de seção.", "section": "colors" },
+      { "name": "The Grafite Age Rule", "body": "A única cor de ação é o grafite cheio. Não existe botão azul, link colorido ou segundo acento.", "section": "colors" },
+      { "name": "The Número Tabular Rule", "body": "Tudo que conta ou é digitado como código (CPF, chassi com +0.03em, \"N de 17\", \"N de 4\", KB/MB) usa algarismos tabulares, para que nada pule enquanto muda.", "section": "typography" },
+      { "name": "The Peso Manda Rule", "body": "Botões em 700, rótulos em 600, valores digitados em 500, texto em 400. Não se usa caixa alta nem letra espaçada para criar hierarquia.", "section": "typography" },
+      { "name": "The Folha Chapada Rule", "body": "Folhas, campos e botões não têm sombra. Se algo precisa parecer acima do resto, é porque está fixo sobre conteúdo rolando; caso contrário, filete.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do compor a marca como texto: \"Parvi\" em Montserrat 800 itálico, 23px, sobre grafite.",
+      "Do manter folhas brancas com filete de 1px sobre o chão cinza, cantos de 6px.",
+      "Do usar verde só para pronto/enviado e vermelho só para erro (e o hover de remover arquivo).",
+      "Do manter alvos de toque de 44px ou mais e campos de 52px, com valor digitado em 16px.",
+      "Do usar algarismos tabulares em todo número que muda ou é código.",
+      "Do repetir a gramática do marcador (tracejado quando falta, círculo verde com check desenhado quando pronto) sempre que um item precisar mostrar \"falta/pronto\".",
+      "Do mostrar foco visível: contorno grafite de 2px em botões, anel de 3px em campos."
+    ],
+    "donts": [
+      "Don't reproduzir o logo BYD nem desenhar um logo Parvi; até existir arquivo oficial, a marca é só texto.",
+      "Don't introduzir um segundo acento (azul, laranja) ou cor decorativa; a ação é grafite.",
+      "Don't pôr sombra em folhas, campos ou botões; a única sombra é a da barra fixa.",
+      "Don't usar o marcador vazio como caixa de seleção sólida; o tracejado existe para não parecer clicável.",
+      "Don't usar verde para \"dica\" ou \"informação\", nem vermelho para destacar algo que não seja erro.",
+      "Don't trocar a Montserrat por fonte do sistema em títulos ou na marca."
+    ]
+  }
+}

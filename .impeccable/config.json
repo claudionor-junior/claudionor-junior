@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-04T00:21:57.921Z",
+        "reason": "user confirmed: brand font of Parvi BYD (parvibyd.com.br); user approved self-hosting Montserrat"
+      }
+    ]
+  }
+}

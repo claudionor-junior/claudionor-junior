@@ -4,117 +4,266 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0b3d91">
+  <meta name="theme-color" content="#252728">
   <title>Emplacamento VD</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3d91'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EVD%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23252728'/%3E%3Ctext x='32' y='41' font-family='Arial' font-style='italic' font-weight='800' font-size='24' text-anchor='middle' fill='white'%3EVD%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    :root { --azul:#0b3d91; --azul-claro:#e8efff; --fundo:#f3f5f9; --texto:#1b2430; --borda:#c5cddb; --erro:#b00020; --ok:#0a7a3d; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fundo); color:var(--texto); -webkit-text-size-adjust:100%; }
-    header { background:var(--azul); color:#fff; padding:12px 16px; padding-top:max(12px, env(safe-area-inset-top)); display:flex; align-items:center; gap:12px; }
-    .logo { width:40px; height:40px; border-radius:10px; background:#fff; color:var(--azul); display:grid; place-items:center; font-weight:800; font-size:18px; flex:none; }
-    h1 { font-size:20px; margin:0; }
-    main { max-width:600px; margin:0 auto; padding:16px; padding-bottom:max(32px, env(safe-area-inset-bottom)); }
-    [hidden] { display:none !important; }
-    .cartao { background:#fff; border-radius:14px; padding:18px; box-shadow:0 1px 3px rgba(0,0,0,.08); margin-bottom:16px; }
-    h2 { font-size:17px; margin:0 0 14px; }
-    .campo { margin-bottom:14px; }
-    label, .rotulo { display:block; font-weight:600; margin:0 0 6px; }
-    input[type=text], input[type=password] { width:100%; font-size:16px; padding:12px; border:1px solid var(--borda); border-radius:10px; background:#fff; color:inherit; }
-    input[aria-invalid=true] { border-color:var(--erro); }
-    input:focus-visible, button:focus-visible, .btn-arq:focus-within { outline:3px solid #7fa8ff; outline-offset:2px; }
-    .msg { color:var(--erro); font-size:14px; margin:6px 0 0; min-height:0; }
-    .msg:empty { display:none; }
-    .dica { color:#556; font-size:13px; margin:4px 0 0; }
-    button { font:inherit; }
-    .btn-principal { width:100%; margin-top:6px; font-size:17px; font-weight:700; padding:14px; border:0; border-radius:10px; background:var(--azul); color:#fff; cursor:pointer; min-height:52px; }
-    .btn-principal:disabled { opacity:.6; cursor:wait; }
-    .erro { color:var(--erro); margin:10px 0 0; }
-    .erro:empty { display:none; }
+    @font-face { font-family:"Montserrat"; font-style:normal; font-weight:400 700; font-display:swap; src:url("/fonts/montserrat-latin.woff2") format("woff2"); }
+    @font-face { font-family:"Montserrat"; font-style:italic; font-weight:800; font-display:swap; src:url("/fonts/montserrat-latin-800-italic.woff2") format("woff2"); }
 
-    .doc { border:1px solid var(--borda); border-radius:12px; padding:14px; margin-bottom:12px; }
-    .doc.invalido { border-color:var(--erro); }
-    .doc-titulo { font-weight:700; margin:0 0 2px; }
-    .doc-ajuda { color:#556; font-size:13px; margin:0 0 10px; }
-    .acoes { display:flex; gap:8px; flex-wrap:wrap; }
-    .btn-arq { position:relative; flex:1 1 140px; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:10px 12px; border:1.5px solid var(--azul); border-radius:10px; color:var(--azul); background:var(--azul-claro); font-weight:600; cursor:pointer; text-align:center; }
-    .btn-arq.desab { opacity:.45; cursor:not-allowed; }
+    :root {
+      --grafite:#252728; --grafite-2:#3a3c3e; --tinta:#151617; --tinta-2:#5b5d66; --tinta-3:#6d6f75;
+      --chao:#f2f2f2; --folha:#fff; --filete:#dcdde0; --filete-forte:#8e9098;
+      --ok:#17803d; --ok-fundo:#eaf6ee; --erro:#c0262d; --erro-fundo:#fdf0f0;
+      --foco:#252728; --r:6px; --t:160ms cubic-bezier(.2,.7,.2,1);
+      --barra-h:0px;
+    }
+    * { box-sizing:border-box; }
+    html { -webkit-text-size-adjust:100%; scrollbar-color:#b9bbc1 var(--chao); }
+    body { margin:0; font-family:"Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:16px; line-height:1.5; background:var(--chao); color:var(--tinta); caret-color:var(--grafite); }
+    ::selection { background:#252728; color:#fff; }
+    [hidden] { display:none !important; }
+    .ic { width:20px; height:20px; flex:none; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    button { font:inherit; color:inherit; }
+
+    /* Cabeçalho */
+    header { background:var(--grafite); color:#fff; padding:14px 20px; padding-top:max(14px, env(safe-area-inset-top)); }
+    .topo { max-width:680px; margin:0 auto; display:flex; align-items:center; gap:14px; min-height:32px; }
+    .marca { font-style:italic; font-weight:800; font-size:23px; letter-spacing:-.02em; line-height:1; }
+    .divisor { width:1px; height:22px; background:rgba(255,255,255,.35); }
+    .app { font-weight:600; font-size:14px; letter-spacing:.01em; color:rgba(255,255,255,.88); }
+
+    main { max-width:680px; margin:0 auto; padding:24px 16px calc(var(--barra-h) + 32px); }
+    .titulo { margin:4px 4px 20px; }
+    h1 { font-size:24px; line-height:1.2; font-weight:700; letter-spacing:-.02em; margin:0 0 6px; }
+    .instrucao { margin:0; color:var(--tinta-2); font-size:15px; max-width:52ch; }
+
+    /* Folhas */
+    .folha { background:var(--folha); border:1px solid var(--filete); border-radius:var(--r); margin-bottom:16px; }
+    .folha-cab { padding:16px 18px 0; display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+    h2 { font-size:17px; font-weight:700; margin:0; letter-spacing:-.01em; }
+    .folha-nota { font-size:13px; color:var(--tinta-2); }
+    .folha-corpo { padding:16px 18px 20px; }
+    fieldset { border:0; margin:0; padding:0; min-width:0; }
+
+    .campo + .campo { margin-top:18px; }
+    label, .rotulo { display:block; font-weight:600; font-size:14px; margin:0 0 6px; }
+    input[type=text], input[type=password] { width:100%; font:inherit; font-size:16px; font-weight:500; padding:13px 14px; min-height:52px; border:1px solid var(--filete-forte); border-radius:var(--r); background:#fff; color:var(--tinta); transition:border-color var(--t), box-shadow var(--t); }
+    input::placeholder { color:var(--tinta-3); font-weight:400; }
+    input[type=text]:hover, input[type=password]:hover { border-color:var(--tinta); }
+    input:focus { outline:none; border-color:var(--grafite); box-shadow:0 0 0 3px rgba(37,39,40,.18); }
+    input[aria-invalid=true] { border-color:var(--erro); background:var(--erro-fundo); }
+    input[aria-invalid=true]:focus { box-shadow:0 0 0 3px rgba(192,38,45,.18); }
+    #cpf, #chassi { font-variant-numeric:tabular-nums; letter-spacing:.03em; }
+    button:focus-visible, .btn-arq:focus-within { outline:2px solid var(--foco); outline-offset:2px; }
+    .msg { color:var(--erro); font-size:14px; font-weight:500; margin:6px 0 0; }
+    .msg:empty { display:none; }
+    .dica { color:var(--tinta-2); font-size:13px; margin:6px 0 0; font-variant-numeric:tabular-nums; }
+    .dica b { color:var(--tinta); font-weight:600; }
+
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:12px 22px; border:0; border-radius:var(--r); background:var(--grafite); color:#fff; font-size:16px; font-weight:700; cursor:pointer; transition:background var(--t), transform 90ms; }
+    .btn:hover { background:var(--grafite-2); }
+    .btn:active { transform:translateY(1px); }
+    .btn:disabled { background:#6d6f75; cursor:progress; transform:none; }
+    .btn.largo { width:100%; }
+    .btn.enviado, .btn.enviado:disabled { background:var(--ok); cursor:default; }
+    .erro-geral { color:var(--erro); font-size:14px; font-weight:500; margin:12px 0 0; }
+    .erro-geral:empty { display:none; }
+
+    /* Documentos: linhas de uma mesma folha */
+    .doc { padding:16px 18px; border-top:1px solid var(--filete); }
+    .doc:first-child { border-top:0; }
+    .doc-cab { display:flex; align-items:center; gap:12px; }
+    /* Marcadores: quadrado tracejado quando falta (não parece controle), verde com traço desenhado quando pronto */
+    .marcador { width:22px; height:22px; border-radius:5px; border:1.5px dashed var(--filete-forte); display:grid; place-items:center; flex:none; color:#fff; transition:background var(--t), border-color var(--t), border-radius var(--t); }
+    .marcador .ic, .checklist .ponto .ic { stroke-dasharray:24; stroke-dashoffset:24; transition:stroke-dashoffset 380ms cubic-bezier(.2,.7,.2,1) 80ms; }
+    .marcador .ic { width:14px; height:14px; stroke-width:2.6; }
+    .doc.pronto .marcador { background:var(--ok); border:1.5px solid var(--ok); border-radius:50%; }
+    .doc.pronto .marcador .ic, .checklist li.pronto .ponto .ic { stroke-dashoffset:0; }
+    .doc.invalido .marcador { border-color:var(--erro); }
+    .doc-titulo { font-weight:700; font-size:15px; margin:0; flex:1; min-width:0; }
+    .doc-estado { font-size:13px; font-weight:600; color:var(--tinta-2); white-space:nowrap; }
+    .doc.pronto .doc-estado { color:var(--ok); }
+    .doc.invalido .doc-estado { color:var(--erro); }
+    .doc-ajuda { color:var(--tinta-2); font-size:13px; margin:2px 0 12px 34px; }
+    .acoes { display:flex; gap:8px; margin-left:34px; }
+    .btn-arq { position:relative; flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:10px 12px; border:1px solid var(--filete-forte); border-radius:var(--r); color:var(--tinta); background:#fff; font-weight:600; font-size:14px; cursor:pointer; text-align:center; transition:border-color var(--t), background var(--t); }
+    .btn-arq:hover { border-color:var(--tinta); background:#fafafa; }
+    .btn-arq.desab, fieldset:disabled .btn-arq { opacity:.4; cursor:not-allowed; }
     .btn-arq input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:0; }
     .btn-arq.desab input { cursor:not-allowed; pointer-events:none; }
     .so-toque { display:none; }
-    @media (pointer: coarse) { .so-toque { display:inline-flex; } }
-    ul.arquivos { list-style:none; margin:10px 0 0; padding:0; }
-    ul.arquivos li { display:flex; align-items:center; gap:10px; padding:8px; border:1px solid #e1e6ef; border-radius:10px; margin-top:8px; }
-    .mini { width:44px; height:44px; border-radius:8px; background:#e8ebf2; object-fit:cover; flex:none; display:grid; place-items:center; font-size:11px; font-weight:700; color:#556; }
+    .so-toque-txt { display:none; }
+    @media (pointer: coarse) { .so-toque { display:inline-flex; } .so-mouse { display:none; } .so-toque-txt { display:inline; } }
+
+    ul.arquivos { list-style:none; margin:0 0 0 34px; padding:0; }
+    ul.arquivos:not(:empty) { margin-top:10px; }
+    ul.arquivos li { display:flex; align-items:center; gap:12px; padding:6px 0; }
+    ul.arquivos li + li { border-top:1px dashed var(--filete); }
+    .mini { width:44px; height:44px; border-radius:4px; background:var(--chao); border:1px solid var(--filete); object-fit:cover; flex:none; display:grid; place-items:center; font-size:10px; font-weight:700; letter-spacing:.04em; color:var(--tinta-2); }
     .info { flex:1; min-width:0; }
-    .nome { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; }
-    .tam { font-size:12px; color:#556; }
-    .remover { border:0; background:transparent; color:var(--erro); font-weight:700; padding:10px; min-height:44px; min-width:44px; cursor:pointer; border-radius:8px; }
-    .sucesso { color:var(--ok); font-weight:700; }
-    @media (min-width:700px) { main { padding-top:28px; } }
+    .nome { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:14px; font-weight:500; }
+    .tam { font-size:12px; color:var(--tinta-2); font-variant-numeric:tabular-nums; }
+    .tam.erro { color:var(--erro); font-weight:500; }
+    .remover { border:0; background:transparent; color:var(--tinta-2); padding:10px; min-height:44px; min-width:44px; cursor:pointer; border-radius:var(--r); display:grid; place-items:center; transition:color var(--t), background var(--t); }
+    .remover:hover { color:var(--erro); background:var(--erro-fundo); }
+    .doc .msg { margin-left:34px; }
+    .girando { animation:gira .9s linear infinite; }
+    @keyframes gira { to { transform:rotate(360deg); } }
+
+    /* Barra de despacho (fixa) */
+    .despacho { position:fixed; left:0; right:0; bottom:0; z-index:10; background:var(--folha); border-top:1px solid var(--filete); box-shadow:0 -6px 18px rgba(21,22,23,.07); padding:10px 16px max(12px, env(safe-area-inset-bottom)); }
+    .despacho-in { max-width:680px; margin:0 auto; position:relative; }
+    .linha-prog { position:absolute; left:-16px; right:-16px; top:-11px; height:3px; background:transparent; overflow:hidden; }
+    .linha-prog span { display:block; height:100%; width:0; background:var(--grafite); transition:width 300ms cubic-bezier(.2,.7,.2,1); }
+    .status { font-size:14px; font-weight:600; margin:0 0 10px; display:flex; gap:8px; align-items:flex-start; }
+    .status .ic { width:18px; height:18px; margin-top:1px; }
+    .status.ok { color:var(--ok); }
+    .status.erro { color:var(--erro); }
+    .status.andamento { color:var(--tinta); }
+    .despacho-linha { display:flex; flex-direction:column; gap:10px; }
+    .checklist { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:4px; list-style:none; margin:0; padding:0; }
+    .checklist li { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:12px; font-weight:600; color:var(--tinta-2); text-align:center; line-height:1.15; }
+    .checklist .ponto { width:18px; height:18px; border-radius:4px; border:1.5px dashed var(--filete-forte); display:grid; place-items:center; color:#fff; transition:background var(--t), border-color var(--t), border-radius var(--t); }
+    .checklist .ponto .ic { width:11px; height:11px; stroke-width:3; }
+    .checklist li.pronto { color:var(--tinta); }
+    .checklist li.pronto .ponto { background:var(--ok); border:1.5px solid var(--ok); border-radius:50%; }
+    .checklist li.preparando .ponto { border-color:var(--tinta); }
+    .checklist li.erro { color:var(--erro); }
+    .checklist li.erro .ponto { border-color:var(--erro); }
+    .despacho.completo { border-top-color:var(--ok); box-shadow:0 -6px 18px rgba(21,22,23,.07), inset 0 2px 0 var(--ok); }
+    .contagem { font-variant-numeric:tabular-nums; }
+    .despacho.completo .contagem { color:var(--ok); }
+    .link-outro { grid-column:2; justify-self:start; border:0; background:none; padding:10px 0; min-height:44px; font-size:14px; font-weight:700; color:var(--tinta); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .status.ok { display:grid; grid-template-columns:auto 1fr; column-gap:8px; row-gap:2px; }
+    .enviar-bloco { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .total { font-size:13px; color:var(--tinta-2); font-variant-numeric:tabular-nums; min-width:0; white-space:nowrap; }
+    .total b { color:var(--tinta); font-weight:700; }
+    .total.passou, .total.passou b { color:var(--erro); }
+    #btn-enviar { flex:0 1 150px; min-width:128px; }
+
+    /* Login */
+    .login { max-width:420px; margin:8vh auto 0; }
+    .login .folha-corpo { padding:22px 20px 22px; }
+    .login h1 { font-size:22px; }
+    .login .instrucao { margin-bottom:20px; }
+
+    @media (min-width:720px) {
+      main { padding-top:40px; }
+      h1 { font-size:28px; }
+      .folha-cab, .folha-corpo, .doc { padding-left:24px; padding-right:24px; }
+      .checklist li { flex-direction:row; justify-content:flex-start; gap:8px; font-size:13px; text-align:left; white-space:nowrap; }
+      .despacho-in { padding:0 8px; }
+    }
+    @media (pointer: fine) { .btn-arq:not(.so-toque) { flex:0 1 240px; } }
+    @media (max-width:399px) { .doc-cab { flex-wrap:wrap; row-gap:0; } .doc-estado { flex-basis:100%; margin-left:34px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } }
   </style>
 </head>
 <body>
+  <!-- Ícones (traço) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></symbol>
+    <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-v" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
+    <symbol id="i-carrega" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></symbol>
+  </svg>
+
   <header>
-    <div class="logo" aria-hidden="true">VD</div>
-    <h1>Emplacamento VD</h1>
+    <div class="topo">
+      <span class="marca">Parvi</span>
+      <span class="divisor" aria-hidden="true"></span>
+      <span class="app">Emplacamento VD</span>
+    </div>
   </header>
+
   <main>
-    <section id="tela-login" class="cartao" hidden>
-      <form id="form-login" novalidate>
-        <label for="senha">Senha de acesso</label>
-        <input id="senha" type="password" autocomplete="current-password" required>
-        <p id="erro-login" class="erro" role="alert"></p>
-        <button type="submit" id="btn-login" class="btn-principal">Entrar</button>
-      </form>
+    <section id="tela-login" class="login" hidden>
+      <div class="folha">
+        <form id="form-login" class="folha-corpo" novalidate>
+          <h1>Acesso da equipe</h1>
+          <p class="instrucao">Entre com a senha dos vendedores para enviar um emplacamento.</p>
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <input id="senha" type="password" autocomplete="current-password" required>
+          </div>
+          <p id="erro-login" class="erro-geral" role="alert"></p>
+          <button type="submit" id="btn-login" class="btn largo" style="margin-top:18px">Entrar</button>
+        </form>
+      </div>
     </section>
 
     <section id="tela-form" hidden>
+      <div class="titulo">
+        <h1>Novo emplacamento</h1>
+        <p class="instrucao">Dados da venda e os 4 documentos.</p>
+      </div>
       <form id="form-emplac" novalidate autocomplete="off">
-        <div class="cartao">
-          <h2>Dados</h2>
-          <div class="campo">
-            <label for="vendedor">Nome do vendedor</label>
-            <input id="vendedor" type="text" maxlength="80" autocomplete="name" aria-describedby="e-vendedor">
-            <p id="e-vendedor" class="msg" role="alert"></p>
+        <fieldset id="campos">
+          <div class="folha">
+            <div class="folha-cab"><h2>Dados da venda</h2><span class="folha-nota">Todos obrigatórios</span></div>
+            <div class="folha-corpo">
+              <div class="campo">
+                <label for="vendedor">Nome do vendedor</label>
+                <input id="vendedor" type="text" maxlength="80" autocomplete="name" aria-describedby="e-vendedor">
+                <p id="e-vendedor" class="msg" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="cliente">Nome do cliente</label>
+                <input id="cliente" type="text" maxlength="80" aria-describedby="e-cliente">
+                <p id="e-cliente" class="msg" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="cpf">CPF do cliente</label>
+                <input id="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" aria-describedby="e-cpf">
+                <p id="e-cpf" class="msg" role="alert"></p>
+              </div>
+              <div class="campo">
+                <label for="chassi">Chassi</label>
+                <input id="chassi" type="text" maxlength="17" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="17 caracteres" aria-describedby="dica-chassi e-chassi">
+                <p id="dica-chassi" class="dica"><b id="cont-chassi">0</b> de 17 · sem as letras I, O e Q</p>
+                <p id="e-chassi" class="msg" role="alert"></p>
+              </div>
+            </div>
           </div>
-          <div class="campo">
-            <label for="cliente">Nome do cliente</label>
-            <input id="cliente" type="text" maxlength="80" aria-describedby="e-cliente">
-            <p id="e-cliente" class="msg" role="alert"></p>
+
+          <div class="folha">
+            <div class="folha-cab"><h2>Documentos</h2><span class="folha-nota">Até 2 arquivos cada</span></div>
+            <div id="docs"></div>
           </div>
-          <div class="campo">
-            <label for="cpf">CPF</label>
-            <input id="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" aria-describedby="e-cpf">
-            <p id="e-cpf" class="msg" role="alert"></p>
-          </div>
-          <div class="campo">
-            <label for="chassi">Chassi</label>
-            <input id="chassi" type="text" maxlength="17" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="17 caracteres" aria-describedby="e-chassi dica-chassi">
-            <p id="dica-chassi" class="dica"><span id="cont-chassi">0</span>/17 (não usa as letras I, O e Q)</p>
-            <p id="e-chassi" class="msg" role="alert"></p>
+        </fieldset>
+
+        <div class="despacho" id="despacho">
+          <div class="despacho-in">
+            <div class="linha-prog" aria-hidden="true"><span id="progresso-barra"></span></div>
+            <p id="status" class="status" role="status" hidden></p>
+            <div class="despacho-linha">
+              <ul class="checklist" id="checklist" aria-label="Documentos anexados"></ul>
+              <div class="enviar-bloco">
+                <span id="total" class="total" aria-live="polite"><b class="contagem" id="contagem">0 de 4</b> · <span id="total-valor">0 KB</span> de 22 MB</span>
+                <button type="submit" id="btn-enviar" class="btn"><span>Enviar</span></button>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="cartao">
-          <h2>Documentos</h2>
-          <div id="docs"></div>
-        </div>
-
-        <p id="erro-envio" class="erro" role="alert"></p>
-        <button type="submit" id="btn-enviar" class="btn-principal">Enviar</button>
       </form>
     </section>
   </main>
 
   <script>
     const $ = (id) => document.getElementById(id);
+    const icone = (nome, extra = '') => `<svg class="ic ${extra}" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
 
     /* ---------- Login / sessão ---------- */
     function mostrar(logado) {
       $('tela-login').hidden = logado;
       $('tela-form').hidden = !logado;
       if (!logado) $('senha').focus();
+      else medirBarra();
     }
     async function checarSessao() {
       try {
@@ -128,7 +277,7 @@
       if (btn.disabled) return;
       erro.textContent = '';
       if (!$('senha').value) { erro.textContent = 'Digite a senha.'; return; }
-      btn.disabled = true; btn.textContent = 'Entrando...';
+      btn.disabled = true; btn.textContent = 'Entrando…';
       try {
         const r = await fetch('/api/login', {
           method: 'POST', credentials: 'same-origin',
@@ -143,7 +292,7 @@
       } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
     });
 
-    /* ---------- Validações ---------- */
+    /* ---------- Validações dos campos ---------- */
     function cpfValido(valor) {
       const d = valor.replace(/\D/g, '');
       if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
@@ -160,7 +309,6 @@
       const d = v.replace(/\D/g, '').slice(0, 11);
       return d.replace(/^(\d{3})(\d)/, '$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1-$2');
     }
-
     $('cpf').addEventListener('input', (e) => { e.target.value = formatarCpf(e.target.value); });
     $('chassi').addEventListener('input', (e) => {
       e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -193,14 +341,19 @@
 
     /* ---------- Documentos ---------- */
     const DOCS = [
-      { id: 'cnh', nome: 'CNH', ajuda: 'Frente e verso, se tiver.' },
-      { id: 'procuracao', nome: 'Procuração de emplacamento', ajuda: 'Documento assinado.' },
-      { id: 'pagamento', nome: 'Comprovante de pagamento', ajuda: 'Foto ou PDF do comprovante.' },
-      { id: 'nf', nome: 'Nota fiscal', ajuda: 'Foto ou PDF da nota.' }
+      { id: 'cnh', nome: 'CNH', curto: 'CNH', ajuda: 'Frente e verso, se tiver.' },
+      { id: 'procuracao', nome: 'Procuração de emplacamento', curto: 'Procuração', ajuda: 'Documento assinado.' },
+      { id: 'pagamento', nome: 'Comprovante de pagamento', curto: 'Pagamento', ajuda: 'Foto ou PDF do comprovante.' },
+      { id: 'nf', nome: 'Nota fiscal', curto: 'Nota fiscal', ajuda: 'Foto ou PDF da nota.' }
     ];
     const MAX_ARQ = 2;
     const MAX_PDF = 8 * 1024 * 1024;
-    const MAX_IMG_ORIGINAL = 40 * 1024 * 1024; // antes da compressão (etapa 4)
+    const MAX_IMG_ORIGINAL = 40 * 1024 * 1024; // antes da compressão
+    const MAX_IMG_FINAL = 5 * 1024 * 1024;     // depois da compressão (igual ao servidor)
+    const MAX_TOTAL = 22 * 1024 * 1024;        // limite do Gmail é 25 MB
+    const LADO_MAX = 1800, QUALIDADE = 0.72;
+    const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm';
+    const HEIC2ANY_JS = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
     const arquivos = Object.fromEntries(DOCS.map((d) => [d.id, []]));
 
     function tipoDoArquivo(f) {
@@ -216,24 +369,102 @@
       return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB';
     }
 
+    /* ---------- Compressão (canvas) e conversão de HEIC ---------- */
+    function carregarImagem(blob) {
+      return new Promise((ok, falha) => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => ok({ img, liberar: () => URL.revokeObjectURL(url) });
+        img.onerror = () => { URL.revokeObjectURL(url); falha(new Error('decode')); };
+        img.src = url;
+      });
+    }
+    let heicPronto = null;
+    function carregarHeic2any() {
+      if (!heicPronto) heicPronto = new Promise((ok, falha) => {
+        const s = document.createElement('script');
+        s.src = HEIC2ANY_JS; s.crossOrigin = 'anonymous';
+        s.onload = () => window.heic2any ? ok(window.heic2any) : falha(new Error('heic2any'));
+        s.onerror = () => { heicPronto = null; falha(new Error('Sem conexão para converter HEIC.')); };
+        document.head.append(s);
+      });
+      return heicPronto;
+    }
+    // Recebe JPG/PNG/HEIC e devolve um JPEG com lado máximo de 1800 px.
+    async function comprimir(file, tipo) {
+      let carregada;
+      try {
+        carregada = await carregarImagem(file); // Safari abre HEIC direto
+      } catch (_) {
+        if (tipo !== 'heic') throw new Error('Não foi possível abrir esta imagem.');
+        const heic2any = await carregarHeic2any();
+        let jpeg = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.92 });
+        if (Array.isArray(jpeg)) jpeg = jpeg[0];
+        carregada = await carregarImagem(jpeg);
+      }
+      const { img, liberar } = carregada;
+      try {
+        const w0 = img.naturalWidth, h0 = img.naturalHeight;
+        if (!w0 || !h0) throw new Error('Imagem inválida.');
+        const escala = Math.min(1, LADO_MAX / Math.max(w0, h0));
+        const w = Math.round(w0 * escala), h = Math.round(h0 * escala);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); // fundo branco p/ PNG transparente
+        ctx.drawImage(img, 0, 0, w, h);
+        const saida = await new Promise((ok) => canvas.toBlob(ok, 'image/jpeg', QUALIDADE));
+        canvas.width = canvas.height = 0; // libera memória no iPhone
+        if (!saida) throw new Error('Falha ao comprimir a imagem.');
+        // JPEG pequeno já otimizado: mantém o original se ficaria maior
+        if (tipo === 'jpg' && escala === 1 && file.size <= saida.size) return file;
+        return saida;
+      } finally { liberar(); }
+    }
+
+    // Prepara um arquivo por vez (poupa memória no celular).
+    let fila = Promise.resolve();
+    function preparar(a, id) {
+      if (a.tipo === 'pdf') { a.pronto = a.file; a.estado = 'pronto'; return; }
+      a.estado = 'preparando';
+      a.promessa = fila = fila.then(async () => {
+        if (a.removido) return;
+        try {
+          a.pronto = await comprimir(a.file, a.tipo);
+          if (a.pronto.size > MAX_IMG_FINAL) throw new Error('Imagem grande demais mesmo depois de reduzida.');
+          a.estado = 'pronto';
+          if (!a.removido) a.thumb = URL.createObjectURL(a.pronto);
+        } catch (e) {
+          a.estado = 'erro';
+          a.erroMsg = e.message || 'Não foi possível preparar esta imagem.';
+        }
+        if (!a.removido) renderLista(id);
+      });
+    }
+
     function montarDocs() {
       $('docs').innerHTML = DOCS.map((d) => `
         <div class="doc" id="doc-${d.id}">
-          <p class="doc-titulo" id="t-${d.id}">${d.nome}</p>
-          <p class="doc-ajuda">${d.ajuda} Até ${MAX_ARQ} arquivos. JPG, PNG, HEIC ou PDF.</p>
+          <div class="doc-cab">
+            <span class="marcador" aria-hidden="true">${icone('v')}</span>
+            <p class="doc-titulo" id="t-${d.id}">${d.nome}</p>
+            <span class="doc-estado" id="estado-${d.id}"></span>
+          </div>
+          <p class="doc-ajuda">${d.ajuda}</p>
           <div class="acoes">
-            <label class="btn-arq so-toque" data-acao="foto-${d.id}">
-              📷 Tirar foto
+            <label class="btn-arq so-toque">
+              ${icone('camera')} Tirar foto
               <input type="file" accept="image/*" capture="environment" data-doc="${d.id}" aria-labelledby="t-${d.id}">
             </label>
-            <label class="btn-arq" data-acao="arq-${d.id}">
-              📎 Escolher arquivo
+            <label class="btn-arq">
+              ${icone('arquivo')} <span class="so-mouse">Escolher arquivo</span><span class="so-toque-txt">Arquivo</span>
               <input type="file" accept="image/jpeg,image/png,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,application/pdf,.pdf" multiple data-doc="${d.id}" aria-labelledby="t-${d.id}">
             </label>
           </div>
           <ul class="arquivos" id="lista-${d.id}"></ul>
           <p class="msg" id="e-${d.id}" role="alert"></p>
         </div>`).join('');
+      $('checklist').innerHTML = DOCS.map((d) => `<li id="ck-${d.id}"><span class="ponto">${icone('v')}</span><span>${d.curto}</span></li>`).join('');
       document.querySelectorAll('#docs input[type=file]').forEach((inp) => {
         inp.addEventListener('change', () => adicionar(inp.dataset.doc, inp));
       });
@@ -251,11 +482,22 @@
         if (f.size === 0) { erros.push(`"${f.name}" está vazio.`); continue; }
         if (tipo === 'pdf' && f.size > MAX_PDF) { erros.push(`"${f.name}": PDF maior que 8 MB.`); continue; }
         if (tipo !== 'pdf' && f.size > MAX_IMG_ORIGINAL) { erros.push(`"${f.name}": imagem grande demais.`); continue; }
-        arquivos[id].push({ file: f, tipo, url: tipo === 'jpg' || tipo === 'png' ? URL.createObjectURL(f) : null });
+        const a = { file: f, tipo, estado: 'pronto', pronto: null, thumb: null };
+        arquivos[id].push(a);
+        preparar(a, id);
       }
       $('e-' + id).textContent = erros.join(' ');
       $('doc-' + id).classList.toggle('invalido', erros.length > 0);
+      limparAvisos();
       renderLista(id);
+    }
+
+    function estadoDoc(id) {
+      const lista = arquivos[id];
+      if ($('doc-' + id).classList.contains('invalido') || lista.some((a) => a.estado === 'erro')) return 'erro';
+      if (lista.length === 0) return 'vazio';
+      if (lista.some((a) => a.estado === 'preparando')) return 'preparando';
+      return 'pronto';
     }
 
     function renderLista(id) {
@@ -263,73 +505,199 @@
       ul.innerHTML = '';
       arquivos[id].forEach((a, i) => {
         const li = document.createElement('li');
-        const mini = document.createElement(a.url ? 'img' : 'div');
-        mini.className = 'mini';
-        if (a.url) {
-          mini.alt = '';
-          mini.src = a.url;
-          // Se a imagem não puder ser exibida, mostra o tipo no lugar
-          mini.addEventListener('error', () => {
-            const ph = Object.assign(document.createElement('div'), { className: 'mini', textContent: a.tipo.toUpperCase() });
-            mini.replaceWith(ph);
-          });
+        let mini;
+        if (a.thumb) {
+          mini = Object.assign(document.createElement('img'), { className: 'mini', alt: '', src: a.thumb });
         } else {
-          mini.textContent = a.tipo.toUpperCase();
+          mini = Object.assign(document.createElement('div'), { className: 'mini' });
+          if (a.estado === 'preparando') mini.innerHTML = icone('carrega', 'girando');
+          else mini.textContent = a.tipo.toUpperCase();
         }
         const info = document.createElement('div'); info.className = 'info';
         const nome = document.createElement('div'); nome.className = 'nome'; nome.textContent = a.file.name;
-        const tam = document.createElement('div'); tam.className = 'tam'; tam.textContent = tamanhoLegivel(a.file.size);
+        const tam = document.createElement('div'); tam.className = 'tam';
+        if (a.estado === 'preparando') tam.textContent = 'Reduzindo imagem…';
+        else if (a.estado === 'erro') { tam.classList.add('erro'); tam.textContent = a.erroMsg + ' Remova e tente outro.'; }
+        else if (a.pronto !== a.file) tam.textContent = `${tamanhoLegivel(a.pronto.size)} (era ${tamanhoLegivel(a.file.size)})`;
+        else tam.textContent = tamanhoLegivel(a.file.size);
         info.append(nome, tam);
         const rem = document.createElement('button');
-        rem.type = 'button'; rem.className = 'remover'; rem.textContent = 'Remover';
+        rem.type = 'button'; rem.className = 'remover'; rem.innerHTML = icone('lixo');
         rem.setAttribute('aria-label', `Remover ${a.file.name}`);
         rem.addEventListener('click', () => {
-          if (a.url) URL.revokeObjectURL(a.url);
+          a.removido = true;
+          if (a.thumb) URL.revokeObjectURL(a.thumb);
           arquivos[id].splice(i, 1);
           $('e-' + id).textContent = '';
           $('doc-' + id).classList.remove('invalido');
+          limparAvisos();
           renderLista(id);
         });
         li.append(mini, info, rem);
         ul.append(li);
       });
-      const cheio = arquivos[id].length >= MAX_ARQ;
-      document.querySelectorAll(`#doc-${id} .btn-arq`).forEach((l) => {
-        l.classList.toggle('desab', cheio);
-        l.querySelector('input').disabled = cheio;
-      });
+      const n = arquivos[id].length;
+      const estado = estadoDoc(id);
+      $('doc-' + id).classList.toggle('pronto', estado === 'pronto');
+      $('estado-' + id).textContent = { vazio: 'Falta anexar', preparando: 'Preparando…', pronto: 'Pronto', erro: n ? 'Corrigir' : 'Falta anexar' }[estado];
+      $('ck-' + id).className = estado;
+      // Documento completo: some com os botões (remova um arquivo para trocar)
+      document.querySelector(`#doc-${id} .acoes`).hidden = n >= MAX_ARQ;
+      atualizarTotal();
     }
 
-    /* ---------- Envio (validação; upload/e-mail vêm nas próximas etapas) ---------- */
+    function totalBytes() {
+      let t = 0;
+      for (const d of DOCS) for (const a of arquivos[d.id]) t += (a.pronto || a.file).size;
+      return t;
+    }
+    function atualizarTotal() {
+      const t = totalBytes();
+      $('total-valor').textContent = t ? tamanhoLegivel(t) : '0 KB';
+      $('total').classList.toggle('passou', t > MAX_TOTAL);
+      const prontos = DOCS.filter((d) => estadoDoc(d.id) === 'pronto').length;
+      $('contagem').textContent = `${prontos} de ${DOCS.length}`;
+      $('despacho').classList.toggle('completo', prontos === DOCS.length);
+    }
+
+    /* ---------- Barra de despacho: status ---------- */
+    function medirBarra() {
+      requestAnimationFrame(() => document.documentElement.style.setProperty('--barra-h', $('despacho').offsetHeight + 'px'));
+    }
+    function setStatus(tipo, texto) {
+      const s = $('status');
+      if (!tipo) { s.hidden = true; s.textContent = ''; medirBarra(); return; }
+      const ic = { ok: icone('check'), erro: icone('alerta'), andamento: icone('carrega', 'girando') }[tipo];
+      s.className = 'status ' + tipo;
+      s.innerHTML = `${ic}<span></span>`;
+      s.querySelector('span').textContent = texto;
+      s.setAttribute('role', tipo === 'erro' ? 'alert' : 'status');
+      s.hidden = false;
+      medirBarra();
+    }
+    function limparAvisos() { setStatus(null); $('progresso-barra').style.width = '0'; }
+    window.addEventListener('resize', medirBarra);
+
+    /* ---------- Validação geral ---------- */
     function validarTudo() {
       let primeiro = null;
       for (const k of ['vendedor', 'cliente', 'cpf', 'chassi']) {
         if (!validadores[k]() && !primeiro) primeiro = $(k);
       }
       for (const d of DOCS) {
-        const faltando = arquivos[d.id].length === 0;
-        $('doc-' + d.id).classList.toggle('invalido', faltando);
-        if (faltando) {
-          $('e-' + d.id).textContent = `Anexe pelo menos 1 arquivo: ${d.nome}.`;
-          if (!primeiro) primeiro = $('doc-' + d.id);
-        }
+        let msg = '';
+        if (arquivos[d.id].length === 0) msg = 'Anexe pelo menos 1 arquivo.';
+        else if (arquivos[d.id].some((a) => a.estado === 'erro')) msg = 'Remova o arquivo com problema e anexe outro.';
+        $('doc-' + d.id).classList.toggle('invalido', !!msg);
+        $('e-' + d.id).textContent = msg;
+        renderLista(d.id);
+        if (msg && !primeiro) primeiro = $('doc-' + d.id);
       }
       if (primeiro) {
         primeiro.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        if (primeiro.focus && primeiro.tagName === 'INPUT') primeiro.focus({ preventScroll: true });
+        if (primeiro.tagName === 'INPUT') primeiro.focus({ preventScroll: true });
       }
       return !primeiro;
     }
 
-    $('form-emplac').addEventListener('submit', (e) => {
+    /* ---------- Envio ---------- */
+    let supabasePronto = null;
+    function carregarSupabase() {
+      if (!supabasePronto) supabasePronto = import(SUPABASE_JS).catch((e) => { supabasePronto = null; throw e; });
+      return supabasePronto;
+    }
+    const comPrazo = (p, ms, msg) => Promise.race([p, new Promise((_, f) => setTimeout(() => f(new Error(msg)), ms))]);
+
+    function progresso(texto, fracao) {
+      setStatus('andamento', texto);
+      $('progresso-barra').style.width = Math.round(fracao * 100) + '%';
+    }
+    class ErroEnvio extends Error {}
+
+    async function postJson(url, corpo) {
+      let r;
+      try {
+        r = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+      } catch (_) { throw new ErroEnvio('Sem conexão. Verifique a internet e toque em "Tentar de novo".'); }
+      const dados = await r.json().catch(() => ({}));
+      if (r.status === 401) { const e = new ErroEnvio('Sua sessão expirou. Entre de novo; o que você preencheu continua aqui.'); e.sessao = true; throw e; }
+      if (!r.ok) throw new ErroEnvio(dados.erro || 'Erro no servidor. Tente de novo.');
+      return dados;
+    }
+
+    // Sobe os arquivos para o bucket via URLs assinadas. Devolve { uuid, caminhos }.
+    async function subirArquivos(itens) {
+      progresso('Preparando o envio…', 0.05);
+      const resp = await postJson('/api/signed-urls', {
+        arquivos: itens.map((it) => ({ doc: it.doc, tipo: it.blob.type === 'application/pdf' ? 'application/pdf' : 'image/jpeg', tamanho: it.blob.size }))
+      });
+      let lib;
+      try { lib = await comPrazo(carregarSupabase(), 30000, 'cdn'); }
+      catch (_) { throw new ErroEnvio('Não foi possível carregar o envio (internet fraca?). Toque em "Tentar de novo".'); }
+      const storage = lib.createClient(resp.supabaseUrl, resp.supabaseKey, { auth: { persistSession: false } }).storage.from('docs');
+
+      for (let i = 0; i < itens.length; i++) {
+        progresso(`Enviando arquivo ${i + 1} de ${itens.length}…`, 0.1 + 0.85 * (i / itens.length));
+        const { caminho, token } = resp.uploads[i];
+        const tipo = itens[i].blob.type === 'application/pdf' ? 'application/pdf' : 'image/jpeg';
+        let ultimoErro;
+        for (let tentativa = 1; tentativa <= 2; tentativa++) {
+          try {
+            const { error } = await comPrazo(storage.uploadToSignedUrl(caminho, token, itens[i].blob, { contentType: tipo, upsert: true }), 120000, 'prazo');
+            if (!error) { ultimoErro = null; break; }
+            ultimoErro = error;
+          } catch (e) { ultimoErro = e; }
+        }
+        if (ultimoErro) throw new ErroEnvio('A internet falhou durante o envio dos arquivos. Toque em "Tentar de novo".');
+      }
+      $('progresso-barra').style.width = '100%';
+      return { uuid: resp.uuid, caminhos: resp.uploads.map((u) => u.caminho) };
+    }
+
+    let enviando = false;
+    function travar(sim) {
+      enviando = sim;
+      $('campos').disabled = sim;
+      $('btn-enviar').disabled = sim;
+      $('btn-enviar').querySelector('span').textContent = sim ? 'Enviando…' : 'Enviar';
+    }
+
+    $('form-emplac').addEventListener('submit', async (e) => {
       e.preventDefault();
-      $('erro-envio').textContent = '';
-      if (!validarTudo()) {
-        $('erro-envio').textContent = 'Corrija os itens destacados e tente de novo.';
+      if (enviando) return; // impede envio duplicado
+      limparAvisos();
+      if (!validarTudo()) { setStatus('erro', 'Corrija os itens marcados em vermelho.'); return; }
+
+      travar(true);
+      try {
+        // Espera as imagens terminarem de ser reduzidas
+        const pendentes = DOCS.flatMap((d) => arquivos[d.id]).filter((a) => a.estado === 'preparando');
+        if (pendentes.length) { progresso('Reduzindo imagens…', 0.02); await Promise.all(pendentes.map((a) => a.promessa)); }
+        if (!validarTudo()) throw new ErroEnvio('Corrija os itens marcados em vermelho.');
+        if (totalBytes() > MAX_TOTAL) throw new ErroEnvio(`Os anexos somam ${tamanhoLegivel(totalBytes())} e o limite é 22 MB. Use fotos no lugar de PDFs pesados ou remova arquivos extras.`);
+
+        const itens = DOCS.flatMap((d) => arquivos[d.id].map((a) => ({ doc: d.id, blob: a.pronto })));
+        const envio = await subirArquivos(itens);
+
+        // Etapa 5: POST /api/enviar com envio.uuid, os campos e envio.caminhos.
+        // Estado "Enviado": formulário e botão ficam travados (sem reenvio por engano)
+        setStatus('ok', 'Documentos enviados. (Teste: o e-mail para a gerência entra na etapa 5.)');
+        const outro = Object.assign(document.createElement('button'), { type: 'button', className: 'link-outro', textContent: 'Começar outro emplacamento' });
+        outro.addEventListener('click', () => location.reload());
+        $('status').append(outro);
+        $('progresso-barra').style.width = '0';
+        $('btn-enviar').innerHTML = `${icone('check')}<span>Enviado</span>`;
+        $('btn-enviar').classList.add('enviado');
+        return;
+      } catch (err) {
+        $('progresso-barra').style.width = '0';
+        setStatus('erro', err instanceof ErroEnvio ? err.message : 'Algo deu errado. Toque em "Tentar de novo".');
+        if (err.sessao) { $('erro-login').textContent = err.message; mostrar(false); }
+        travar(false);
+        $('btn-enviar').querySelector('span').textContent = 'Tentar de novo';
         return;
       }
-      // Etapas 4 e 5: comprimir, subir e enviar o e-mail.
-      $('erro-envio').textContent = 'Dados válidos. O envio será ligado nas próximas etapas.';
+      travar(false);
     });
 
     montarDocs();
